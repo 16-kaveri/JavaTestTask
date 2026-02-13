@@ -1,0 +1,7 @@
+{
+  "/items": {
+    "target": "https://ecom-backend-7k9p.onrender.com",
+    "secure": true,
+    "changeOrigin": true
+  }
+}

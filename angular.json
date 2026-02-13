@@ -64,18 +64,22 @@
           },
           "defaultConfiguration": "production"
         },
-        "serve": {
-          "builder": "@angular/build:dev-server",
-          "configurations": {
-            "production": {
-              "buildTarget": "Java-Test-Task-Frontend:build:production"
-            },
-            "development": {
-              "buildTarget": "Java-Test-Task-Frontend:build:development"
-            }
-          },
-          "defaultConfiguration": "development"
-        },
+      "serve": {
+  "builder": "@angular/build:dev-server",
+  "options": {
+    "proxyConfig": "proxy.conf.json"
+  },
+  "configurations": {
+    "production": {
+      "buildTarget": "Java-Test-Task-Frontend:build:production"
+    },
+    "development": {
+      "buildTarget": "Java-Test-Task-Frontend:build:development"
+    }
+  },
+  "defaultConfiguration": "development"
+}
+,
         "extract-i18n": {
           "builder": "@angular/build:extract-i18n"
         },
@@ -96,5 +100,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "7a308081-2bdd-4cde-8ad2-2ff837f443e5"
   }
 }
