@@ -13,7 +13,7 @@ export class App {
   result: any = null;
 
   notification = '';
-notificationType: 'success' | 'error' | '' = '';
+  notificationType: 'success' | 'error' | '' = '';
 
 
   constructor(private itemService: Itemservice) {}

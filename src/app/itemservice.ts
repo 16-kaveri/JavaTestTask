@@ -6,7 +6,7 @@ import { Injectable } from '@angular/core';
 })
 export class Itemservice {
 
-  private apiUrl = 'https://ecom-backend-7k9p.onrender.com/items';
+  private apiUrl = 'http://localhost:8080/items';
 
   constructor(private http: HttpClient) {}
 
