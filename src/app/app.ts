@@ -10,48 +10,32 @@ import { Itemservice } from './itemservice';
 export class App {
    item = { name: '', description: '', price: 0 };
   itemId!: number;
-  result: any;
-
-  message = '';
-  messageType: 'success' | 'error' | '' = '';
+  result: any = null;
 
   constructor(private itemService: Itemservice) {}
 
+  // ADD ITEM → no message, just refresh
   addItem() {
     this.itemService.addItem(this.item).subscribe({
-      next: (res) => {
-        this.message = '✅ Item added successfully';
-        this.messageType = 'success';
-        this.result = res;
-
-        // Reset form
+      next: () => {
         this.item = { name: '', description: '', price: 0 };
-
-        // Auto refresh after 1.5 sec
-        setTimeout(() => {
-          window.location.reload();
-        }, 1500);
+        window.location.reload();
       },
-      error: () => {
-        this.message = '❌ Failed to add item';
-        this.messageType = 'error';
+      error: (err) => {
+        console.error('Add item error:', err);
       }
     });
   }
 
+  // GET ITEM → display result once
   getItem() {
     this.itemService.getItemById(this.itemId).subscribe({
       next: (res) => {
-        this.message = '✅ Item fetched successfully';
-        this.messageType = 'success';
         this.result = res;
       },
-      error: () => {
-        this.message = '❌ Item not found';
-        this.messageType = 'error';
-        this.result = null;
+      error: (err) => {
+        this.result = { error: 'Item not found' };
       }
     });
   }
-
 }

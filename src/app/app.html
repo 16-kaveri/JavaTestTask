@@ -15,12 +15,7 @@
   <input type="number" placeholder="Enter Item ID" [(ngModel)]="itemId">
   <button class="secondary" (click)="getItem()">Get Item</button>
 
-  <!-- Notification -->
-  <div *ngIf="message" class="alert" [ngClass]="messageType">
-    {{ message }}
-  </div>
-
-  <!-- Result -->
+  <!-- Result shown ONLY after clicking Get Item -->
   <pre *ngIf="result">{{ result | json }}</pre>
 
 </div>
