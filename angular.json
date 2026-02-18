@@ -42,7 +42,7 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "Java-Test-Task-Frontend:build"
+            "buildTarget": "Java-Test-Task-Frontend:build"
           }
         },
         "test": {

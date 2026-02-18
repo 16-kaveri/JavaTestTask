@@ -1,16 +1,26 @@
-<h2>Add Item</h2>
+<div class="card">
 
-<input placeholder="Name" [(ngModel)]="item.name"><br>
-<input placeholder="Description" [(ngModel)]="item.description"><br>
-<input placeholder="Price" type="number" [(ngModel)]="item.price"><br>
+  <h2>Add Item</h2>
 
-<button (click)="addItem()">Add Item</button>
+  <input placeholder="Item Name" [(ngModel)]="item.name">
+  <input placeholder="Description" [(ngModel)]="item.description">
+  <input placeholder="Price" type="number" [(ngModel)]="item.price">
 
-<hr>
+  <button (click)="addItem()">Add Item</button>
 
-<h2>Get Item by ID</h2>
+  <hr>
 
-<input type="number" [(ngModel)]="itemId">
-<button (click)="getItem()">Get Item</button>
+  <h2>Get Item by ID</h2>
 
-<pre>{{ result | json }}</pre>
+  <input type="number" placeholder="Enter Item ID" [(ngModel)]="itemId">
+  <button class="secondary" (click)="getItem()">Get Item</button>
+
+  <!-- Notification -->
+  <div *ngIf="message" class="alert" [ngClass]="messageType">
+    {{ message }}
+  </div>
+
+  <!-- Result -->
+  <pre *ngIf="result">{{ result | json }}</pre>
+
+</div>
