@@ -1,21 +1,29 @@
-<div class="card">
+<div class="container">
 
-  <h2>Add Item</h2>
+  <!-- Notification -->
+  <div *ngIf="notification" class="notification" [ngClass]="notificationType">
+    {{ notification }}
+  </div>
 
-  <input placeholder="Item Name" [(ngModel)]="item.name">
-  <input placeholder="Description" [(ngModel)]="item.description">
-  <input placeholder="Price" type="number" [(ngModel)]="item.price">
+  <!-- ADD ITEM CARD -->
+  <div class="card">
+    <h2>Add Item</h2>
 
-  <button (click)="addItem()">Add Item</button>
+    <input type="text" placeholder="Item Name" [(ngModel)]="item.name">
+    <input type="text" placeholder="Description" [(ngModel)]="item.description">
+    <input type="number" placeholder="Price" [(ngModel)]="item.price">
 
-  <hr>
+    <button class="primary-btn" (click)="addItem()">Add Item</button>
+  </div>
 
-  <h2>Get Item by ID</h2>
+  <!-- GET ITEM CARD -->
+  <div class="card">
+    <h2>Get Item by ID</h2>
 
-  <input type="number" placeholder="Enter Item ID" [(ngModel)]="itemId">
-  <button class="secondary" (click)="getItem()">Get Item</button>
+    <input type="number" placeholder="Enter Item ID" [(ngModel)]="itemId">
+    <button class="secondary-btn" (click)="getItem()">Get Item</button>
 
-  <!-- Result shown ONLY after clicking Get Item -->
-  <pre *ngIf="result">{{ result | json }}</pre>
+    <pre *ngIf="result">{{ result | json }}</pre>
+  </div>
 
 </div>
